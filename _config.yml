@@ -9,9 +9,9 @@ author: Caicheng
 language: zh-CN
 timezone: Asia/Shanghai
 
-# URL：项目站点，网址为 https://liucaicheng.github.io/caicheng/
-url: https://liucaicheng.github.io/caicheng
-root: /caicheng/
+# URL：用户站点，网址为 https://liucaicheng.github.io/
+url: https://liucaicheng.github.io
+root: /
 permalink: :year/:month/:title/
 permalink_defaults:
 pretty_urls:
