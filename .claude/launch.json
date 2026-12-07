@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hexo",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["node_modules/hexo/bin/hexo", "server", "-p", "4000", "-i", "127.0.0.1"],
+      "port": 4000
+    }
+  ]
+}

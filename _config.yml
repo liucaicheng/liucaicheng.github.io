@@ -1,0 +1,85 @@
+# Hexo 站点配置  https://hexo.io/zh-cn/docs/configuration
+
+# Site
+title: Caicheng
+subtitle: 'Programmer. Cooker. Fitnesser. Baller. Driver.'
+description: 'Caicheng 的个人博客：图形编程、下厨、健身、篮球和生活。'
+keywords: [图形学, 渲染, 健身, 下厨, 生活]
+author: Caicheng
+language: zh-CN
+timezone: Asia/Shanghai
+
+# URL：项目站点，网址为 https://liucaicheng.github.io/caicheng/
+url: https://liucaicheng.github.io/caicheng
+root: /caicheng/
+permalink: :year/:month/:title/
+permalink_defaults:
+pretty_urls:
+  trailing_index: true
+  trailing_html: true
+
+# Directory
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+
+# Writing
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: ''
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+syntax_highlighter: highlight.js
+highlight:
+  line_number: true
+  auto_detect: false
+  tab_replace: ''
+  wrap: true
+  hljs: false
+prismjs:
+  preprocess: true
+  line_number: true
+  tab_replace: ''
+
+# Home page setting
+index_generator:
+  path: ''
+  per_page: 10
+  order_by: -date
+
+default_category: uncategorized
+category_map:
+tag_map:
+
+meta_generator: true
+
+# Date / Time format
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+updated_option: 'mtime'
+
+# Pagination
+per_page: 10
+pagination_dir: page
+
+include:
+exclude:
+ignore:
+
+# 主题：fluid（配置在 _config.fluid.yml）
+theme: fluid
+
+deploy:
+  type: ''
