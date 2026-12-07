@@ -1,5 +1,5 @@
 {
-  "checkpoint": "Illustrious-XL-v2.0.safetensors",
+  "checkpoint": "waiIllustriousSDXL_v170.safetensors",
   "sampler": {
     "steps": 28,
     "cfg": 5.5,
@@ -27,11 +27,11 @@
       "seed": 101
     },
     "banner": {
-      "subject": "1boy, solo, from behind, distant view, black hair, short hair",
+      "subject": "no humans, solo, animal focus, single dog, one dog, puppy, shiba inu, jumping, midair, chasing a butterfly, looking up at butterfly, white butterfly",
       "show_character": false,
-      "scene": "scenery, wide shot, riverside city, long bridge, river island with trees, distant hills, riding bicycle, bicycle, riverside path, golden hour, sunset, blue sky, soft orange horizon, clouds, very wide sky, small figure",
-      "negative": "close-up, portrait",
-      "seed": 303
+      "scene": "scenery, wide shot, landscape, rapeseed field, canola flowers, yellow flowers, field of flowers, countryside, rural, farmland, dirt path through the field, distant green hills, a few trees, blue sky, white clouds, cumulus clouds, very wide sky, spring, bright sunlight, gentle breeze, petals in the wind, horizon",
+      "negative": "1boy, 1girl, human, people, person, close-up, city, buildings, bridge, road, car, sunset, night, dark, multiple dogs, two dogs, three dogs, multiple animals, 2others, group",
+      "seed": 3404
     },
     "hello-world": {
       "scene": "bedroom, desk, open window, dusk, curtains, wind, notebook, open notebook, blank page, holding pen, laptop, potted plant, sitting, about to write",
