@@ -166,7 +166,7 @@ def main():
         commit(a.message)
     sha = push()
     wait_deploy(sha)
-    verify(a.check or [""], a.compare)
+    verify([""] + [c for c in a.check if site_path(c) != "/"], a.compare)   # 首页总是检查
 
 
 if __name__ == "__main__":
