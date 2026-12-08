@@ -1,4 +1,5 @@
 ---
+published: false
 title: "训练日志 · 推"
 date: 2026-12-04 21:00:00
 categories: ["Lifter"]

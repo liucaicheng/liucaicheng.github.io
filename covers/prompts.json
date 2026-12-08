@@ -20,11 +20,12 @@
   },
   "items": {
     "avatar": {
-      "scene": "upper body, head and shoulders, centered, from front, looking at viewer, light smile, simple background, light blue background",
-      "outfit": "default",
+      "subject": "1boy, solo, male focus, young man, 20 years old, cheerful, gentle smile, closed mouth smile, bright eyes, looking at viewer, black hair, short hair, neat hair, clean cut, forehead, healthy skin, handsome, white shirt, collared shirt, open collar, light grey cardigan",
+      "show_character": false,
+      "scene": "portrait, upper body, head and shoulders, centered, from front, simple background, gradient background, pale blue background, soft lighting, rim light",
       "focus": "top",
-      "negative": "close-up, cropped head, out of frame",
-      "seed": 101
+      "negative": "close-up, cropped head, out of frame, hair over eyes, messy hair, half-closed eyes, gloomy, expressionless, necktie, 2boys",
+      "seed": 203
     },
     "banner": {
       "subject": "no humans, solo, animal focus, single dog, one dog, puppy, shiba inu, jumping, midair, chasing a butterfly, looking up at butterfly, white butterfly",
