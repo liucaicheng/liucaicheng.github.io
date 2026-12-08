@@ -56,6 +56,13 @@
     "learning-journey": {
       "scene": "library, bookshelf, stack of books, open book, reading, sitting, chin rest, window, morning, sunlight, window shadow, trees outside",
       "outfit": "winter"
+    },
+    "dietary-guidelines-2025": {
+      "subject": "1boy, solo, male focus, young man, 20 years old, cheerful, energetic, sunny smile, grin, open mouth, happy, bright eyes, sparkling eyes, looking at viewer, black hair, short hair, neat hair, forehead, healthy skin, athletic build, white t-shirt, light blue apron, rolled up sleeves",
+      "show_character": false,
+      "scene": "kitchen, kitchen counter, wide shot, morning, sunlight, window, light rays, upper body, standing behind counter, holding tomato, paper bag, groceries, fresh vegetables, broccoli, tomato, carrot, leafy greens, basket of fruit, apple, banana, orange, eggs, glass of milk, bread loaf, wooden cutting board, potted herb, hanging utensils",
+      "negative": "2boys, multiple boys, hair over eyes, gloomy, expressionless, half-closed eyes, sad, messy hair, hoodie, meat on bone, junk food, soda",
+      "seed": 1101
     }
   },
   "hires": {
