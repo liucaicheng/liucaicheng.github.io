@@ -63,6 +63,13 @@
       "scene": "kitchen, kitchen counter, wide shot, morning, sunlight, window, light rays, upper body, standing behind counter, holding tomato, paper bag, groceries, fresh vegetables, broccoli, tomato, carrot, leafy greens, basket of fruit, apple, banana, orange, eggs, glass of milk, bread loaf, wooden cutting board, potted herb, hanging utensils",
       "negative": "2boys, multiple boys, hair over eyes, gloomy, expressionless, half-closed eyes, sad, messy hair, hoodie, meat on bone, junk food, soda",
       "seed": 1101
+    },
+    "posture-rehab": {
+      "subject": "1boy, solo, male focus, young man, 22 years old, cheerful, energetic, confident, sunny smile, grin, happy, bright eyes, looking at viewer, black hair, short hair, neat hair, undercut, healthy skin, tan, athletic build, muscular, toned arms, broad shoulders, strong, black tank top, black shorts, sneakers",
+      "show_character": false,
+      "scene": "home gym, yoga mat, stretching, kneeling, one knee down, hip flexor stretch, arm up, reaching up, side bend, full body, from side, large window, morning, bright sunlight, light rays, wall mirror, foam roller, resistance band, kettlebell, potted plant, wooden floor, fresh, vibrant",
+      "negative": "2boys, multiple boys, gloomy, expressionless, half-closed eyes, sad, closed eyes, messy hair, hair over eyes, skinny, thin, frail, shirtless, topless, nipples",
+      "seed": 4203
     }
   },
   "hires": {
