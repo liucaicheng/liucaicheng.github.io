@@ -35,7 +35,7 @@ description: Draw Japanese-anime (日系漫画风) illustrations for the user's 
 2. **出 4 张草稿**：4 个不同 seed，`--no-hires --no-apply`，约 4 分钟。
 3. **拼成一张对比图**（2×2，左上角写 seed 编号），用 `SendUserFile` 发给用户，并说出你推荐哪张、为什么。
 4. **用户选定后精绘**：同一个 seed 去掉 `--no-hires`。原图会覆盖同名草稿，精绘前先把草稿改名（`banner-3404.png` → `banner-3404-draft.png`）。
-5. 用 Read 看精绘结果，没问题再 `apply_cover.py` 接到网站，把 seed 写回 prompts.json。
+5. 用 Read 看精绘结果，没问题再 `apply_cover.py` 接到网站（首页封面），**同时**用 `python .claude/skills/blog-site/scripts/photos.py banner covers/raw/<slug>-<seed>.png <slug>` 做文章顶部大图并写上 `banner_img` 等三行 front matter，否则点进文章顶部还是全站的油菜花图。把 seed 写回 prompts.json。
 6. 网站上的效果在本地预览确认（白字压在亮图上是否可读），再交给 blog-site 的 `publish.py` 发布。
 
 ```powershell

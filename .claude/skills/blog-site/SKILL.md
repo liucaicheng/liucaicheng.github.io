@@ -123,7 +123,7 @@ python .claude/skills/blog-site/scripts/photos.py banner <照片> <slug> [--top 
 python .claude/skills/blog-site/scripts/publish.py -m "提交说明" --check about/ --check 2026/12/<slug>/
 ```
 
-脚本会：本地完整构建（有 ERROR/FATAL 就停）→ `git add -A` 并提交 → 推送（网络常断，`SSL_ERROR_SYSCALL` 会自动重试）→ 等这次提交的 Actions 部署跑完 → 检查首页和 `--check` 列出的线上路径返回 200。`--compare source/img/banner.jpg` 会额外比对线上文件和本地是否一致（换图时用）。任一检查失败会以退出码 1 结束并说明原因。
+脚本会：本地完整构建（有 ERROR/FATAL 就停）→ `git add -A` 并提交 → 推送（网络常断，`SSL_ERROR_SYSCALL` 会自动重试）→ 等线上 `/deploy.txt`（`scripts/deploy-stamp.js` 在 Actions 构建时写入提交号）变成这次的提交，最多 7 分钟；GitHub API 匿名每小时只有 60 次，只用来提早发现部署失败，限流时自动跳过 → 检查首页和 `--check` 列出的线上路径返回 200。`--compare source/img/banner.jpg` 会额外比对线上文件和本地是否一致（换图时用）。任一检查失败会以退出码 1 结束并说明原因。
 
 - `--check` 的路径**不写前导 `/`**（写 `about/`）：在 Git Bash 里以 `/` 开头的参数会被改写成 `D:/Git/...`，脚本能还原，但不写更省事。
 - 只想重新验证线上、不提交：`--no-commit`。

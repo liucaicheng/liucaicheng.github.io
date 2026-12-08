@@ -4,7 +4,8 @@
     python .claude/skills/blog-site/scripts/publish.py -m "提交说明" [--check /about/ ...] [--compare source/img/banner.jpg ...]
     python .claude/skills/blog-site/scripts/publish.py --no-commit      # 只推送已有提交并验证
 
-只用标准库。GitHub API 不带令牌调用（公开仓库，每小时 60 次额度，足够）。
+只用标准库。是否部署完以线上 /deploy.txt（scripts/deploy-stamp.js 生成）为准；
+GitHub API 不带令牌（每小时 60 次），只用来提早发现部署失败，限流时跳过。
 """
 import argparse
 import hashlib
@@ -85,7 +86,11 @@ def commit(message):
 def push(tries=6):
     print("③ 推送…", flush=True)
     for i in range(1, tries + 1):
-        r = run(["git", "push", "origin", "main"], check=False)
+        try:   # 断网时 git push 可能一直挂着，限时 2 分钟
+            r = subprocess.run(["git", "push", "origin", "main"], cwd=ROOT, capture_output=True, text=True,
+                               encoding="utf-8", errors="replace", timeout=120)
+        except subprocess.TimeoutExpired:
+            r = subprocess.CompletedProcess([], 1, "", "推送超时（2 分钟）")
         head = run(["git", "rev-parse", "HEAD"]).stdout.strip()
         remote = run(["git", "rev-parse", "origin/main"], check=False).stdout.strip()
         if r.returncode == 0 and head == remote:
@@ -97,26 +102,53 @@ def push(tries=6):
     sys.exit("多次推送失败，请检查网络或 GitHub 登录状态。")
 
 
-def wait_deploy(sha, timeout=900):
+def live_stamp():
+    """线上 /deploy.txt 里的提交号（scripts/deploy-stamp.js 生成）；读不到返回 None。"""
+    try:
+        _, body = get(f"{SITE}/deploy.txt?nocache={random.randint(1, 10**9)}", raw=True, tries=2)
+        return body.decode().strip()
+    except Exception:
+        return None
+
+
+def api_runs(sha):
+    """这次提交的 Actions 运行；API 限流（匿名每小时 60 次）或断网时返回 None。"""
+    try:
+        data = get(f"https://api.github.com/repos/{REPO}/actions/runs?per_page=10", tries=2)
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 429):
+            return None
+        raise
+    except Exception:
+        return None
+    return [r for r in data["workflow_runs"] if r["head_sha"] == sha]
+
+
+def wait_deploy(sha, timeout=420):
+    """主要看线上 /deploy.txt 是否变成这次的提交号（无限额）；
+    GitHub API 只用来尽早发现部署失败，每分钟最多查一次，限流时自动跳过。
+    超时设为 7 分钟，整个脚本能在 10 分钟的命令时限内结束。"""
     print("④ 等待 GitHub Actions 部署…", flush=True)
-    start = time.time()
+    start, last_api, api_off = time.time(), 0.0, False
     while time.time() - start < timeout:
-        try:
-            runs = [r for r in get(f"https://api.github.com/repos/{REPO}/actions/runs?per_page=10")["workflow_runs"]
-                    if r["head_sha"] == sha]
-        except Exception as e:  # 网络抖动或 API 限流，稍后再试
-            print("   查询失败，重试：", e, flush=True)
-            runs = []
-        if runs and all(r["status"] == "completed" for r in runs):
-            bad = [r for r in runs if r["conclusion"] != "success"]
-            for r in runs:
-                print(f"   {r['name']}: {r['conclusion']}  {r['html_url']}", flush=True)
-            if bad:
-                sys.exit("部署有失败的任务，看上面的链接。")
-            print(f"   ✓ 部署完成（{time.time() - start:.0f} 秒）", flush=True)
+        if live_stamp() == sha:
+            print(f"   ✓ 线上已是 {sha[:7]}（{time.time() - start:.0f} 秒）", flush=True)
             return
+        if not api_off and time.time() - last_api >= 60:
+            last_api = time.time()
+            runs = api_runs(sha)
+            if runs is None:
+                api_off = True
+                print("   GitHub API 暂不可用（多半是限流），只看线上版本号", flush=True)
+            elif runs and all(r["status"] == "completed" for r in runs):
+                bad = [r for r in runs if r["conclusion"] != "success"]
+                if bad:
+                    for r in bad:
+                        print(f"   {r['name']}: {r['conclusion']}  {r['html_url']}", flush=True)
+                    sys.exit("部署有失败的任务，看上面的链接。")
         time.sleep(15)
-    sys.exit("等待部署超时，去 GitHub Actions 页面看看。")
+    sys.exit(f"等了 {timeout // 60} 分钟线上还不是 {sha[:7]}：去 https://github.com/{REPO}/actions 看看，"
+             "部署好后用 --no-commit 重新检查。")
 
 
 def verify(paths, compare):
