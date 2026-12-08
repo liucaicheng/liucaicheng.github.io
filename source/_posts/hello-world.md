@@ -3,7 +3,7 @@ title: "Hello, World"
 date: 2026-12-06 10:00:00
 categories: ["Blogger"]
 tags: ["随笔"]
-index_img: /img/covers/blogger.svg
+index_img: /img/covers/hello-world.jpg
 excerpt: "第一篇。写给以后的自己。"
 ---
 

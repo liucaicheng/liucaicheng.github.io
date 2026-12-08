@@ -35,8 +35,11 @@
       "seed": 3404
     },
     "hello-world": {
-      "scene": "bedroom, desk, open window, dusk, curtains, wind, notebook, open notebook, blank page, holding pen, laptop, potted plant, sitting, about to write",
-      "outfit": "default"
+      "subject": "1boy, solo, male focus, young man, 20 years old, gentle smile, black hair, short hair, neat hair, forehead, white shirt, collared shirt, light grey cardigan",
+      "show_character": false,
+      "scene": "bedroom, wide shot, sitting at desk, from side, desk by the window, open window, dusk, orange sky, curtains, wind, open notebook, holding pen, laptop, potted plant, desk lamp, bookshelf, warm lighting",
+      "negative": "2boys, multiple boys, close-up, hair over eyes, messy hair, gloomy, necktie",
+      "seed": 301
     },
     "git-cheatsheet": {
       "scene": "computer room, night, multiple monitors, glowing screen, keyboard, typing, glowing blue lines, floating holographic graph, sticky notes, soda can, desk lamp, focused",
