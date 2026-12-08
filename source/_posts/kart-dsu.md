@@ -4,6 +4,9 @@ date: 2026-12-07 21:00:00
 categories: ["Racer"]
 tags: ["卡丁车", "周末", "生活"]
 index_img: /img/covers/kart-dsu.jpg
+banner_img: /img/posts/kart-dsu/banner.jpg
+banner_img_height: 75
+banner_mask_alpha: 0.25
 excerpt: "和老婆第一次一起跑卡丁车。我最快 1:19，她最快 1:28，离进阶要求的 60 秒都还差一截。"
 ---
 
