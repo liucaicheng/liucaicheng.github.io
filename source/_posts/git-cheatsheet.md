@@ -1,9 +1,9 @@
 ---
 title: "Git 常用命令速查"
 date: 2026-12-06 09:00:00
-categories: ["Programmer"]
+categories: ["Renderer"]
 tags: ["Git", "工具"]
-index_img: /img/covers/programmer.svg
+index_img: /img/covers/renderer.svg
 excerpt: "日常开发里最常用的一组 Git 命令，按场景整理。"
 ---
 

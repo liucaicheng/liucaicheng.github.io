@@ -14,7 +14,7 @@ npx hexo new "文章标题"
 ---
 title: 文章标题
 date: 2026-12-06 20:00:00
-categories: ["Cooker"]   # Programmer / Cooker / Fitnesser / Baller / Driver / Learner / Blogger
+categories: ["Cooker"]   # Renderer / Cooker / Lifter / Baller / Racer / Learner / Blogger
 tags: ["湘菜"]
 index_img: /img/covers/cooker.svg   # 首页封面，可换成自己的照片
 excerpt: "一句话摘要，显示在首页"

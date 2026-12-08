@@ -1,9 +1,9 @@
 ---
 title: "训练日志 · 推"
 date: 2026-12-04 21:00:00
-categories: ["Fitnesser"]
+categories: ["Lifter"]
 tags: ["训练日志"]
-index_img: /img/covers/fitnesser.svg
+index_img: /img/covers/lifter.svg
 excerpt: "胸、肩、三头。记录重量、组数和当天的状态。"
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "我的 S60：购车与保养记录"
 date: 2026-12-07 20:00:00
-categories: ["Driver"]
+categories: ["Racer"]
 tags: ["用车", "保养", "S60"]
 index_img: /img/covers/s60-log.jpg
 banner_img: /img/posts/s60/banner.jpg
